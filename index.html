@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Solo Women Travelers Survey</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f7fb;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .container {
+        width: 100%;
+        max-width: 560px;
+        background: white;
+        padding: 32px;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+      }
+      h2 {
+        text-align: center;
+        margin: 0 0 10px;
+      }
+      .category {
+        font-size: 12px;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .progress {
+        height: 6px;
+        background: #eee;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+      .progress-bar {
+        height: 6px;
+        width: 0%;
+        background: #4f46e5;
+        border-radius: 10px;
+        transition: 0.3s;
+      }
+      .question {
+        display: none;
+      }
+      .question.active {
+        display: block;
+      }
+      label {
+        font-weight: bold;
+        font-size: 18px;
+        line-height: 1.35;
+        display: block;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        font-size: 14px;
+        outline: none;
+      }
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      .nav {
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      button {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 10px;
+        background: #4f46e5;
+        color: white;
+        cursor: pointer;
+        flex: 1;
+      }
+      button:disabled {
+        background: #aaa;
+        cursor: not-allowed;
+      }
+      .hint {
+        font-size: 12px;
+        color: #6b7280;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Solo Women Travel Survey</h2>
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <form id="surveyForm">
+        <div class="question active">
+          <div class="category">Demographics</div>
+          <label>What is your age range?</label>
+          <select name="age" required>
+            <option value="">Select</option>
+            <option>18–20</option>
+            <option>21–24</option>
+            <option>25–30</option>
+            <option>31–40</option>
+            <option>41+</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <div class="category">Demographics</div>
+          <label>What is your occupation?</label>
+          <input
+            name="occupation"
+            type="text"
+            placeholder="Example: Student, working professional"
+            required
+          />
+        </div>
+
+        <div class="question">
+          <div class="category">Travel Behavior</div>
+          <label>How often do you travel solo?</label>
+          <select name="frequency">
+            <option>Rarely</option>
+            <option>Sometimes</option>
+            <option>Often</option>
+            <option>Very often</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <div class="category">Travel Behavior</div>
+          <label>What type of solo trips do you usually take?</label>
+          <select name="trip_type">
+            <option>Weekend trips</option>
+            <option>Domestic leisure trips</option>
+            <option>International trips</option>
+            <option>Work or study-related travel</option>
+            <option>Adventure travel</option>
+            <option>Mixed purposes</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <div class="category">Travel Behavior</div>
+          <label>How comfortable do you usually feel traveling alone?</label>
+          <select name="comfort">
+            <option>Very comfortable</option>
+            <option>Somewhat comfortable</option>
+            <option>Neutral</option>
+            <option>Somewhat uncomfortable</option>
+            <option>Very uncomfortable</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <div class="category">Tools & Planning</div>
+          <label>What tools do you use for planning or navigation?</label>
+          <textarea
+            name="tools"
+            placeholder="Maps, booking apps, blogs, social media, friends, etc."
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <div class="category">Tools & Planning</div>
+          <label>What features do you like most in travel apps?</label>
+          <textarea
+            name="features"
+            placeholder="Safety alerts, offline maps, ratings, easy booking, etc."
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <div class="category">Tools & Planning</div>
+          <label>When you go somewhere new, what helps you the most?</label>
+          <select name="helpful">
+            <option>Maps and directions</option>
+            <option>Public ratings and reviews</option>
+            <option>Recommendations from people I trust</option>
+            <option>Safety information</option>
+            <option>Local transport details</option>
+            <option>My own research</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <div class="category">Pain Points</div>
+          <label>What is your biggest challenge while traveling solo?</label>
+          <input
+            name="challenge"
+            type="text"
+            placeholder="Example: safety, directions, loneliness, trust"
+          />
+        </div>
+
+        <div class="question">
+          <div class="category">Pain Points</div>
+          <label
+            >Have you ever felt overwhelmed by the features in a travel app or
+            tool?</label
+          >
+          <select name="overwhelmed">
+            <option>Yes</option>
+            <option>Sometimes</option>
+            <option>No</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <div class="category">Safety</div>
+          <label
+            >Do you feel safer with constant internet connectivity while
+            traveling?</label
+          >
+          <select name="internet_safety">
+            <option>Yes</option>
+            <option>Somewhat</option>
+            <option>No</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <div class="category">Safety</div>
+          <label
+            >What kind of safety information is most valuable to you?</label
+          >
+          <select name="safety_info">
+            <option>Crime rates</option>
+            <option>Day vs night safety</option>
+            <option>Crowded vs isolated places</option>
+            <option>Women-friendly areas</option>
+            <option>Emergency services nearby</option>
+            <option>Transport safety</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <div class="category">Safety</div>
+          <label
+            >Have you ever felt unsafe because a place did not match your
+            expectations?</label
+          >
+          <select name="mismatch">
+            <option>Yes</option>
+            <option>No</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <div class="category">Local Interaction</div>
+          <label
+            >Have you faced difficulty interacting with local people while
+            traveling alone?</label
+          >
+          <select name="local_interaction">
+            <option>Yes, often</option>
+            <option>Yes, sometimes</option>
+            <option>Rarely</option>
+            <option>Never</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <div class="category">Local Interaction</div>
+          <label>What kind of difficulty did you face most?</label>
+          <select name="interaction_issue">
+            <option>Language barrier</option>
+            <option>Unwanted attention</option>
+            <option>Trust issues</option>
+            <option>Misleading advice</option>
+            <option>Difficulty asking for help</option>
+            <option>Harassment</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <div class="category">Emergency</div>
+          <label>Describe an emergency situation you faced, if any.</label>
+          <textarea
+            name="emergency"
+            placeholder="What happened and what did you do first?"
+          ></textarea>
+        </div>
+
+        <div class="question">
+          <div class="category">Improvements</div>
+          <label>What would improve solo travel for women the most?</label>
+          <textarea
+            name="improvement"
+            placeholder="Add any ideas, features, or support you wish existed."
+          ></textarea>
+        </div>
+
+        <div class="nav">
+          <button type="button" id="prevBtn" disabled>Back</button>
+          <button type="button" id="nextBtn">Next</button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      const questions = document.querySelectorAll(".question");
+      const nextBtn = document.getElementById("nextBtn");
+      const prevBtn = document.getElementById("prevBtn");
+      const progressBar = document.getElementById("progressBar");
+      const form = document.getElementById("surveyForm");
+
+      let current = 0;
+
+      function showStep(index) {
+        questions.forEach((q, i) => q.classList.toggle("active", i === index));
+        prevBtn.disabled = index === 0;
+        nextBtn.textContent =
+          index === questions.length - 1 ? "Submit" : "Next";
+        progressBar.style.width = ((index + 1) / questions.length) * 100 + "%";
+      }
+
+      nextBtn.onclick = async () => {
+        if (current < questions.length - 1) {
+          current++;
+          showStep(current);
+        } else {
+          const data = Object.fromEntries(new FormData(form).entries());
+          try {
+            await fetch("/api/survey", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+            alert("✅ Submitted successfully");
+            form.reset();
+            current = 0;
+            showStep(current);
+          } catch {
+            alert("❌ Submission failed");
+          }
+        }
+      };
+
+      prevBtn.onclick = () => {
+        if (current > 0) {
+          current--;
+          showStep(current);
+        }
+      };
+
+      showStep(current);
+    </script>
+  </body>
+</html>
