@@ -52,7 +52,12 @@
   </head>
   <body>
     <h2>Survey Responses</h2>
-    <button onclick="loadData()">Refresh</button>
+      <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+        <button onclick="loadData()">Refresh</button>
+        <label style="cursor: pointer; background: #4f46e5; color: white; padding: 8px 12px; border-radius: 6px; font-size: 14px; margin-bottom: 10px; display: inline-block;">
+          Import JSON <input type="file" id="importFile" accept=".json" onchange="importData(event)" style="display:none;">
+        </label>
+      </div>
 
     <div class="container">
       <table id="dataTable">
@@ -64,6 +69,52 @@
     </div>
 
     <script>
+      async function importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+            try {
+                const json = JSON.parse(e.target.result);
+                const res = await fetch("/api/survey", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(json)
+                });
+                if (res.ok) {
+                    alert("Import successful");
+                    loadData();
+                } else {
+                    alert("Import failed");
+                }
+            } catch(err) {
+                alert("Invalid JSON file");
+            }
+        };
+        reader.readAsText(file);
+      }
+
+      async function updateRecord(id) {
+          const checkbox = document.querySelector(`.verify-cb-${id}`);
+          if (!checkbox) return;
+          const verified = checkbox.checked;
+          
+          try {
+              const res = await fetch(`/api/survey/${id}`, {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ verified })
+              });
+              if (res.ok) {
+                  alert("Updated verified status successfully");
+              } else {
+                  alert("Failed to update status");
+              }
+          } catch(err) {
+              alert("Error updating record");
+          }
+      }
+
       async function loadData() {
         const res = await fetch("/api/survey");
         const data = await res.json();
@@ -75,26 +126,51 @@
         body.innerHTML = "";
 
         if (data.length === 0) {
-          body.innerHTML = "<tr><td>No data found</td></tr>";
+          body.innerHTML = "<tr><td colspan='100%'>No data found</td></tr>";
           return;
         }
 
         // Create headers dynamically
-        const keys = Object.keys(data[0]);
+        let keys = Object.keys(data[0]).filter(k => k !== '__v');
+        if (!keys.includes('verified')) {
+            keys.push('verified');
+        }
+
         keys.forEach((key) => {
           const th = document.createElement("th");
           th.textContent = key;
           head.appendChild(th);
         });
 
+        const actionTh = document.createElement("th");
+        actionTh.textContent = "Actions";
+        head.appendChild(actionTh);
+
         // Fill rows
         data.forEach((item) => {
           const row = document.createElement("tr");
           keys.forEach((key) => {
             const td = document.createElement("td");
-            td.textContent = item[key] || "";
+            if (key === 'verified') {
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = !!item.verified;
+                checkbox.className = "verify-cb-" + item._id;
+                td.appendChild(checkbox);
+            } else {
+                td.textContent = item[key] !== undefined && item[key] !== null ? (typeof item[key] === 'object' ? JSON.stringify(item[key]) : item[key]) : "";
+            }
             row.appendChild(td);
           });
+
+          const actionTd = document.createElement("td");
+          const saveBtn = document.createElement("button");
+          saveBtn.textContent = "Save";
+          saveBtn.style.marginBottom = "0";
+          saveBtn.onclick = () => updateRecord(item._id);
+          actionTd.appendChild(saveBtn);
+          row.appendChild(actionTd);
+
           body.appendChild(row);
         });
       }

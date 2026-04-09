@@ -22,14 +22,48 @@ mongoose
   .catch((err) => console.log(err));
 
 // Schema
-const SurveySchema = new mongoose.Schema({}, { strict: false });
+const SurveySchema = new mongoose.Schema({
+  age: { type: String },
+  occupation: { type: String },
+  frequency: { type: String },
+  trip_type: { type: String },
+  comfort: { type: String },
+  tools: { type: String },
+  features: { type: String },
+  helpful: { type: String },
+  challenge: { type: String },
+  overwhelmed: { type: String },
+  internet_safety: { type: String },
+  safety_info: { type: String },
+  mismatch: { type: String },
+  local_interaction: { type: String },
+  interaction_issue: { type: String },
+  emergency: { type: String },
+  improvement: { type: String },
+  verified: { type: Boolean, default: false }
+});
 const Survey = mongoose.model("Survey", SurveySchema);
 
 // API routes
 app.post("/api/survey", async (req, res) => {
   try {
-    await Survey.create(req.body);
+    if (Array.isArray(req.body)) {
+      await Survey.insertMany(req.body);
+    } else {
+      await Survey.create(req.body);
+    }
     res.json({ message: "Saved successfully" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.patch("/api/survey/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { verified } = req.body;
+    await Survey.findByIdAndUpdate(id, { verified });
+    res.json({ message: "Updated successfully" });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
